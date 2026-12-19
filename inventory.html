@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Inventory | MS Ventures</title>
-  <meta name="description" content="Browse MS Ventures export inventory: sedans, SUVs, pickups, vans and buses, taxi and fleet, modified and emergency vehicles, and parts.">
-  <meta name="theme-color" content="#0c1322">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <title>Inventory | MS Ventures Car Market</title>
+  <meta name="description" content="Browse the MS Ventures car market: sedans, SUVs and 4x4s, pickups, vans and buses, taxi and fleet, modified and emergency vehicles, and parts.">
+  <meta name="theme-color" content="#082b5c">
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/style.css">
 </head>
 <body data-page="inventory">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -17,9 +17,9 @@
   <main id="main">
     <section class="page-hero">
       <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>Inventory</span></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="./index.html">Home</a> / <span>Inventory</span></nav>
         <h1 id="inv-title">Vehicle Inventory</h1>
-        <p>Filter by category, make, steering, fuel and more. Open any listing for full specifications, or enquire on WhatsApp with the vehicle details already filled in.</p>
+        <p>Filter by category, brand, steering, fuel and model year. Open any listing for full specifications, or tap Inquire to send the vehicle details to us on WhatsApp.</p>
       </div>
     </section>
 
@@ -39,7 +39,7 @@
               <select id="f-category"></select>
             </div>
             <div class="field">
-              <label for="f-brand">Make</label>
+              <label for="f-brand">Brand</label>
               <select id="f-brand"></select>
             </div>
             <div class="field">
@@ -62,13 +62,11 @@
           </aside>
           <div>
             <div class="results-bar">
-              <div>
-                <strong id="results-count">Loading...</strong>
-                <div class="active-chips" id="active-chips" style="margin-top:8px"></div>
-              </div>
-              <div class="field">
-                <label for="f-sort">Sort by</label>
-                <select id="f-sort">
+              <strong id="results-count">Loading...</strong>
+              <div class="active-chips" id="active-chips"></div>
+              <div class="field" style="margin:0">
+                <label class="hide-sm" for="f-sort">Sort by</label>
+                <select id="f-sort" aria-label="Sort by">
                   <option value="">Featured</option>
                   <option value="year-desc">Year: newest first</option>
                   <option value="year-asc">Year: oldest first</option>
@@ -85,8 +83,7 @@
 
   <footer class="site-footer" id="site-footer"></footer>
 
-  <script src="js/config.js"></script>
-  <script src="assets/js/art.js"></script>
-  <script src="assets/js/main.js"></script>
+  <script src="./js/config.js"></script>
+  <script src="./assets/js/main.js"></script>
 </body>
 </html>

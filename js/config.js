@@ -11,7 +11,7 @@
  */
 window.MSV_CONFIG = {
   brand: "MS Ventures",
-  tagline: "Vehicle Export from Dubai",
+  tagline: "Dubai Car Market",
 
   // PLACEHOLDER contact details - replace before going live
   whatsapp: "971500000000",            // WhatsApp number: digits only, country code first, no + or spaces (used in wa.me links)
@@ -23,9 +23,9 @@ window.MSV_CONFIG = {
 
   // Default WhatsApp messages.
   // generalMessage: used by the hero, header, contact section and floating button.
-  generalMessage: "Hello MS Ventures, I would like to enquire about vehicles for export. Please share availability and pricing.",
+  generalMessage: "Hello MS Ventures, I would like to enquire about vehicles in your car market. Please share availability and pricing.",
   // quoteMessage: used by "Get a Quote" buttons that are not tied to one vehicle.
-  quoteMessage: "Hello MS Ventures, I would like to get a quote for vehicle export. Please share your current stock and pricing.",
+  quoteMessage: "Hello MS Ventures, I would like to get a quote. Please share your current stock and pricing.",
 
   // Set to false to hide the small "placeholder" notices once real details are added
   showPlaceholderNotice: true
@@ -51,16 +51,16 @@ window.MSV_CONFIG.quoteWaLink = function () {
  * Vehicle-specific enquiry link.
  * vehicle: an object from data/inventory.json
  * categoryName: human readable category name (optional)
- * The pre-filled message includes make/model, year, stock ID and category.
+ * The pre-filled message includes the vehicle title, model year, stock ID and category.
  */
 window.MSV_CONFIG.vehicleWaLink = function (vehicle, categoryName) {
   if (!vehicle) return window.MSV_CONFIG.quoteWaLink();
-  var makeModel = [vehicle.make || vehicle.brand, vehicle.model, vehicle.trim]
+  var makeModel = vehicle.title || [vehicle.make || vehicle.brand, vehicle.model, vehicle.trim]
     .filter(function (x) { return x && x !== "Various"; }).join(" ");
   var lines = [
     "Hello MS Ventures, I am interested in this vehicle and would like a quote:",
     "",
-    "Vehicle: " + (makeModel || vehicle.title || ""),
+    "Vehicle: " + makeModel,
     "Year: " + vehicle.year,
     "Stock ID: " + (vehicle.stockId || vehicle.id),
     "Category: " + (categoryName || vehicle.category)

@@ -1,4 +1,4 @@
-/* MS Ventures - shared site behaviour (vanilla JS, no build step) */
+/* MS Ventures car market - shared site behaviour (vanilla JS, no build step) */
 (function () {
   "use strict";
 
@@ -21,9 +21,7 @@
 
   function telHref(p) { return "tel:" + String(p || "").replace(/[^\d+]/g, ""); }
 
-  function vehicleTitle(v) {
-    return [v.brand === "Various" ? "" : v.brand, v.model, v.trim].filter(Boolean).join(" ");
-  }
+  function vehicleTitle(v) { return v.title || [v.brand, v.model, v.trim].filter(Boolean).join(" "); }
 
   function categoryName(data, slug) {
     var c = (data.categories || []).find(function (x) { return x.slug === slug; });
@@ -34,7 +32,13 @@
   function quoteWa() { return CFG.quoteWaLink ? CFG.quoteWaLink() : generalWa(); }
   function vehicleWa(v, catName) { return CFG.vehicleWaLink ? CFG.vehicleWaLink(v, catName) : generalWa(); }
 
-  /* ---------- Chrome: top bar, header, footer, floating button ---------- */
+  function statusBadge(v) {
+    if (!v.status) return "";
+    var cls = /request/i.test(v.status) ? "status-request" : "status-available";
+    return '<span class="status ' + cls + '">' + esc(v.status) + "</span>";
+  }
+
+  /* ---------- Chrome: top bar, header (Home + Inventory only), footer, floating button ---------- */
   function renderChrome() {
     var page = document.body.getAttribute("data-page") || "";
     var topbar = document.getElementById("topbar");
@@ -50,21 +54,17 @@
     var header = document.getElementById("site-header");
     if (header) {
       var links = [
-        ["inventory.html", "Inventory", "inventory"],
-        ["index.html#categories", "Categories", "categories"],
-        ["index.html#process", "Export Process", "process"],
-        ["index.html#about", "About", "about"],
-        ["index.html#contact", "Contact", "contact"]
+        ["./index.html", "Home", "home"],
+        ["./inventory.html", "Inventory", "inventory"]
       ];
       header.innerHTML =
         '<div class="container header-inner">' +
-        '<a class="brand" href="index.html" aria-label="' + esc(BRAND) + ' home"><span class="brand-mark">MS</span>' +
-        '<span class="brand-text"><strong>' + esc(BRAND) + "</strong><span>" + esc(CFG.tagline || "Vehicle Export") + "</span></span></a>" +
+        '<a class="brand" href="./index.html" aria-label="' + esc(BRAND) + ' home"><img class="brand-logo" src="./assets/img/logo-white.svg" alt="' + esc(BRAND) + '" width="327" height="76"></a>' +
         '<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>' +
         '<nav class="nav" id="main-nav" aria-label="Main navigation">' +
         links.map(function (l) {
-          var current = (l[2] === "inventory" && (page === "inventory" || page === "vehicle")) ? ' aria-current="page"' : "";
+          var current = (l[2] === page) || (l[2] === "inventory" && page === "vehicle") ? ' aria-current="page"' : "";
           return '<a href="' + l[0] + '"' + current + ">" + l[1] + "</a>";
         }).join("") +
         '<a class="btn btn-wa btn-sm" data-wa-general target="_blank" rel="noopener" href="' + generalWa() + '">' + ICONS.wa + " WhatsApp Us</a>" +
@@ -87,9 +87,9 @@
     if (footer) {
       footer.innerHTML =
         '<div class="container footer-grid">' +
-        '<div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">MS</span><span class="brand-text"><strong>' + esc(BRAND) + "</strong><span>" + esc(CFG.tagline || "") + "</span></span></a>" +
-        "<p>Dubai-based export partner supplying new passenger, commercial, fleet, modified and emergency vehicles, plus parts, to dealers, fleets and organisations worldwide.</p></div>" +
-        '<div><h3>Explore</h3><ul><li><a href="inventory.html">All Inventory</a></li><li><a href="index.html#categories">Vehicle Categories</a></li><li><a href="index.html#process">Export Process</a></li><li><a href="index.html#about">About ' + esc(BRAND) + "</a></li></ul></div>" +
+        '<div class="footer-brand"><a class="brand" href="./index.html"><img class="brand-logo" src="./assets/img/logo-white.svg" alt="' + esc(BRAND) + '" width="327" height="76"></a>' +
+        "<p>MS Ventures is a Dubai car market for sedans, SUVs, pickups, vans and buses, fleet, modified and emergency vehicles, plus parts and accessories.</p></div>" +
+        '<div><h3>Pages</h3><ul><li><a href="./index.html">Home</a></li><li><a href="./inventory.html">Inventory</a></li><li><a href="./index.html#categories">Vehicle Categories</a></li></ul></div>' +
         '<div><h3>Categories</h3><ul id="footer-cats"></ul></div>' +
         '<div><h3>Contact</h3><ul><li><a data-wa-general target="_blank" rel="noopener" href="' + generalWa() + '">WhatsApp: ' + esc(CFG.whatsappDisplay || "") + "</a></li>" +
         '<li><a href="' + telHref(CFG.phone) + '">Phone: ' + esc(CFG.phone || "") + "</a></li>" +
@@ -97,7 +97,7 @@
         "<li>" + esc(CFG.address || "") + "</li></ul></div>" +
         "</div>" +
         '<div class="container footer-bottom"><span>&copy; ' + new Date().getFullYear() + " " + esc(BRAND) + ". All rights reserved.</span>" +
-        '<span class="disclaimer">Vehicle illustrations are placeholders. Brand names are trademarks of their respective owners and are used only to describe available vehicles.</span></div>';
+        '<span class="disclaimer">Photos are illustrative and may show a different colour or trim. Photo credits are listed in the README. Brand names are trademarks of their respective owners and are used only to describe vehicles.</span></div>';
     }
 
     var float = document.createElement("a");
@@ -116,7 +116,7 @@
 
   /* ---------- Data ---------- */
   function loadData() {
-    return fetch("data/inventory.json", { cache: "no-cache" }).then(function (r) {
+    return fetch("./data/inventory.json", { cache: "no-cache" }).then(function (r) {
       if (!r.ok) throw new Error("Could not load inventory (" + r.status + ")");
       return r.json();
     });
@@ -127,24 +127,12 @@
       ' If you opened this file directly from your computer, view it through a web server or the hosted site.</p><a class="btn btn-wa" target="_blank" rel="noopener" href="' + generalWa() + '">' + ICONS.wa + " Ask on WhatsApp</a></div>";
   }
 
-  /* ---------- Visuals ---------- */
-  // Uses the local image file from inventory.json when present; if it fails to load,
-  // falls back to the generated SVG illustration for that body style.
-  function visual(v, opts) {
-    opts = opts || {};
-    var art = window.MSV_ART ? window.MSV_ART(v.art || v.category, { color: v.color, label: opts.label, alt: opts.alt }) : "";
-    if (!v.image) return art;
-    return '<img class="veh-img" src="' + esc(v.image) + '" alt="' + esc(opts.alt || "Vehicle illustration") + '" loading="lazy" decoding="async"' +
-      ' data-art="' + esc(v.art || v.category || "") + '" data-color="' + esc(v.color || "") + '"' +
-      (opts.label ? ' data-label="' + esc(opts.label) + '"' : "") + ' onerror="window.MSV_IMG_FALLBACK && window.MSV_IMG_FALLBACK(this)">';
+  /* ---------- Photos ---------- */
+  function photo(v, alt, eager) {
+    var src = v.image || "";
+    return '<img class="veh-img" src="' + esc(src) + '" alt="' + esc(alt) + '" width="1200" height="900" ' +
+      (eager ? 'fetchpriority="high"' : 'loading="lazy"') + ' decoding="async">';
   }
-  window.MSV_IMG_FALLBACK = function (img) {
-    if (!window.MSV_ART || img.getAttribute("data-fallback-done")) return;
-    img.setAttribute("data-fallback-done", "1");
-    var wrap = document.createElement("div");
-    wrap.innerHTML = window.MSV_ART(img.getAttribute("data-art"), { color: img.getAttribute("data-color"), label: img.getAttribute("data-label"), alt: img.getAttribute("alt") });
-    if (wrap.firstChild) img.parentNode.replaceChild(wrap.firstChild, img);
-  };
 
   /* ---------- Cards ---------- */
   function specList(v) {
@@ -164,20 +152,25 @@
   function vehicleCard(v, data) {
     var cat = categoryName(data, v.category);
     var title = vehicleTitle(v);
-    var url = "vehicle.html?id=" + encodeURIComponent(v.id);
+    var url = "./vehicle.html?id=" + encodeURIComponent(v.id);
     return '<article class="vcard">' +
       '<a class="vcard-media" href="' + url + '" aria-label="View details: ' + esc(title) + '">' +
-      visual(v, { alt: title + " illustration" }) +
+      photo(v, title) +
       '<span class="badge">' + esc(cat) + "</span>" +
-      (v.year ? '<span class="badge badge-right">' + esc(v.year) + "</span>" : "") +
+      (v.year ? '<span class="badge badge-right">MY' + esc(v.year) + "</span>" : "") +
       "</a>" +
-      '<div class="vcard-body"><span class="vcard-id">Stock ID ' + esc(v.id) + "</span>" +
-      '<h3><a href="' + url + '">' + esc(title) + "</a></h3>" +
+      '<div class="vcard-body"><span class="vcard-id">Stock ID ' + esc(v.id) + statusBadge(v) + "</span>" +
+      "<h3><a href=\"" + url + '">' + esc(title) + "</a></h3>" +
       specList(v) +
       '<div class="vcard-price">Price: <strong>' + esc(v.price || "POA") + "</strong></div>" +
       '<div class="vcard-actions"><a class="btn btn-outline-dark btn-sm" href="' + url + '">View Details</a>' +
       '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="' + vehicleWa(v, cat) + '" aria-label="Inquire about ' + esc(title) + ' on WhatsApp">' + ICONS.wa + " Inquire</a></div>" +
       "</div></article>";
+  }
+
+  function fillFooterCats(data) {
+    var fc = document.getElementById("footer-cats");
+    if (fc) fc.innerHTML = data.categories.map(function (c) { return '<li><a href="./inventory.html?cat=' + encodeURIComponent(c.slug) + '">' + esc(c.name) + "</a></li>"; }).join("");
   }
 
   /* ---------- Home ---------- */
@@ -194,34 +187,46 @@
     var cats = document.getElementById("category-grid");
     if (cats) {
       cats.innerHTML = data.categories.map(function (c) {
-        return '<a class="cat-card" href="inventory.html?cat=' + encodeURIComponent(c.slug) + '">' +
-          '<div class="cat-media"><img class="veh-img" src="assets/img/category-' + esc(c.slug) + '.svg" alt="' + esc(c.name) + ' illustration" loading="lazy" data-art="' + esc(c.art) + '" data-color="Silver" onerror="window.MSV_IMG_FALLBACK && window.MSV_IMG_FALLBACK(this)"></div>' +
+        return '<a class="cat-card" href="./inventory.html?cat=' + encodeURIComponent(c.slug) + '">' +
+          '<div class="cat-media"><img class="veh-img" src="' + esc(c.image) + '" alt="' + esc(c.name) + '" width="1200" height="900" loading="lazy" decoding="async"></div>' +
           '<div class="cat-body"><span class="cat-group">' + esc(c.group) + "</span><h3>" + esc(c.name) + "</h3><p>" + esc(c.blurb) + "</p>" +
           '<span class="cat-link">Browse ' + esc(c.name) + ' &rarr;</span><span class="cat-count">' + (counts[c.slug] || 0) + " listed</span></div></a>";
       }).join("");
     }
 
-    var pc = document.getElementById("portfolio-cats");
-    if (pc) {
-      pc.innerHTML = data.categories.map(function (c) {
-        return '<a href="inventory.html?cat=' + encodeURIComponent(c.slug) + '">' + esc(c.name) + "</a>";
-      }).join("");
+    // Brand marquee: brands present in the inventory, duplicated once for a seamless loop
+    var track = document.getElementById("brand-track");
+    if (track) {
+      var names = ["Toyota", "Lexus", "Mercedes-Benz", "Nissan", "Mitsubishi", "Ford", "GMC", "BYD", "Suzuki"];
+      data.vehicles.forEach(function (v) { if (v.brand && v.brand !== "Various" && names.indexOf(v.brand) === -1) names.push(v.brand); });
+      var group = '<ul class="marquee-group">' + names.map(function (b) {
+        return '<li><a href="./inventory.html?brand=' + encodeURIComponent(b) + '">' + esc(b) + "</a></li>";
+      }).join("") + "</ul>";
+      track.innerHTML = group + group.replace('<ul class="marquee-group">', '<ul class="marquee-group" aria-hidden="true">');
     }
 
-    var brands = document.getElementById("brand-list");
-    if (brands) {
-      var names = ["Toyota", "Nissan", "Mitsubishi", "Ford", "Mercedes-Benz", "Lexus", "Land Rover", "GMC", "Chevrolet", "BMW", "Suzuki", "Hyundai", "Isuzu"];
-      brands.innerHTML = names.map(function (b) {
-        return '<li><a href="inventory.html?brand=' + encodeURIComponent(b) + '">' + esc(b) + "</a></li>";
-      }).join("");
-    }
+    var total = document.getElementById("stat-total");
+    if (total) total.textContent = data.vehicles.length;
 
-    var fc = document.getElementById("footer-cats");
-    if (fc) {
-      fc.innerHTML = data.categories.map(function (c) {
-        return '<li><a href="inventory.html?cat=' + encodeURIComponent(c.slug) + '">' + esc(c.name) + "</a></li>";
-      }).join("");
-    }
+    fillFooterCats(data);
+    revealInit();
+  }
+
+  /* ---------- Scroll reveal (safe: content stays visible if JS or observer is unavailable) ---------- */
+  function revealInit() {
+    var els = document.querySelectorAll("[data-reveal]");
+    if (!els.length) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) return;
+    document.documentElement.classList.add("reveal-ready");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    els.forEach(function (el) { io.observe(el); });
+    // Safety net: reveal everything after 4s in case the observer never fires
+    setTimeout(function () { els.forEach(function (el) { el.classList.add("is-visible"); }); }, 4000);
   }
 
   /* ---------- Inventory ---------- */
@@ -251,13 +256,12 @@
     var brands = Array.from(new Set(data.vehicles.map(function (v) { return v.brand; }))).sort();
     fill(f.brand, brands, "All brands");
     fill(f.steering, ["LHD", "RHD"], "Any steering");
-    fill(f.transmission, ["Automatic", "Manual"], "Any transmission");
+    fill(f.transmission, ["Automatic", "Manual", "CVT"], "Any transmission");
     var fuels = Array.from(new Set(data.vehicles.map(function (v) { return v.fuel; }).filter(function (x) { return x && x !== "N/A"; }))).sort();
     if (f.fuel) fill(f.fuel, fuels, "Any fuel");
     var years = Array.from(new Set(data.vehicles.map(function (v) { return v.year; }))).sort(function (a, b) { return b - a; });
-    fill(f.year, years, "Any year");
+    fill(f.year, years, "Any model year");
 
-    // Apply URL parameters (?cat=, ?brand=, ?q=)
     var catParam = (params.get("cat") || "").toLowerCase();
     if (catParam && data.categories.some(function (c) { return c.slug === catParam; })) f.cat.value = catParam;
     var brandParam = params.get("brand");
@@ -278,7 +282,7 @@
         if (f.fuel && f.fuel.value && v.fuel !== f.fuel.value) return false;
         if (f.year.value && String(v.year) !== f.year.value) return false;
         if (terms.length) {
-          var hay = [vehicleTitle(v), v.id, categoryName(data, v.category), v.engine, v.steering, v.transmission, v.year, v.color, v.fuel].join(" ").toLowerCase();
+          var hay = [vehicleTitle(v), v.id, categoryName(data, v.category), v.engine, v.steering, v.transmission, v.year, v.color, v.fuel, v.drivetrain].join(" ").toLowerCase();
           if (!terms.every(function (t) { return hay.indexOf(t) !== -1; })) return false;
         }
         return true;
@@ -290,10 +294,9 @@
 
       grid.innerHTML = out.length
         ? out.map(function (v) { return vehicleCard(v, data); }).join("")
-        : '<div class="empty" style="grid-column:1/-1"><h3>No vehicles match these filters</h3><p>Try clearing a filter, or tell us what you need on WhatsApp and we will source it for you.</p><a class="btn btn-wa" target="_blank" rel="noopener" href="' + generalWa() + '">' + ICONS.wa + " Ask on WhatsApp</a></div>";
+        : '<div class="empty" style="grid-column:1/-1"><h3>No vehicles match these filters</h3><p>Try clearing a filter, or tell us what you need on WhatsApp.</p><a class="btn btn-wa" target="_blank" rel="noopener" href="' + generalWa() + '">' + ICONS.wa + " Ask on WhatsApp</a></div>";
 
-      var count = document.getElementById("results-count");
-      count.textContent = out.length + (out.length === 1 ? " vehicle" : " vehicles") + " found";
+      document.getElementById("results-count").textContent = out.length + (out.length === 1 ? " vehicle" : " vehicles") + " found";
 
       var chips = [];
       if (f.cat.value) chips.push(categoryName(data, f.cat.value));
@@ -301,21 +304,39 @@
       if (f.steering.value) chips.push(f.steering.value);
       if (f.transmission.value) chips.push(f.transmission.value);
       if (f.fuel && f.fuel.value) chips.push(f.fuel.value);
-      if (f.year.value) chips.push("Year " + f.year.value);
+      if (f.year.value) chips.push("MY" + f.year.value);
       if (q) chips.push('"' + q + '"');
       document.getElementById("active-chips").innerHTML = chips.map(function (c) { return '<span class="chip">' + esc(c) + "</span>"; }).join("");
 
       var heading = document.getElementById("inv-title");
       if (heading) heading.textContent = f.cat.value ? categoryName(data, f.cat.value) : "Vehicle Inventory";
-      document.title = (f.cat.value ? categoryName(data, f.cat.value) : "Inventory") + " | " + BRAND;
+      document.title = (f.cat.value ? categoryName(data, f.cat.value) : "Inventory") + " | " + BRAND + " Car Market";
 
-      // keep URL in sync without reloading
       var p = new URLSearchParams();
       if (f.cat.value) p.set("cat", f.cat.value);
       if (f.brand.value) p.set("brand", f.brand.value);
       if (q) p.set("q", q);
       var qs = p.toString();
-      try { history.replaceState(null, "", "inventory.html" + (qs ? "?" + qs : "")); } catch (e) { /* ignore on file:// */ }
+      try { history.replaceState(null, "", "./inventory.html" + (qs ? "?" + qs : "")); } catch (e) { /* ignore on file:// */ }
+      renderPills();
+    }
+
+    var pills = document.getElementById("cat-pills");
+    function renderPills() {
+      if (!pills) return;
+      var html = '<button type="button" class="cat-pill" data-cat=""' + (f.cat.value ? ' aria-pressed="false"' : ' aria-pressed="true"') + ">All</button>";
+      html += data.categories.map(function (c) {
+        return '<button type="button" class="cat-pill" data-cat="' + esc(c.slug) + '"' + (f.cat.value === c.slug ? ' aria-pressed="true"' : ' aria-pressed="false"') + ">" + esc(c.name) + "</button>";
+      }).join("");
+      pills.innerHTML = html;
+    }
+    if (pills) {
+      pills.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-cat]");
+        if (!b) return;
+        f.cat.value = b.getAttribute("data-cat");
+        apply();
+      });
     }
 
     [f.q, f.cat, f.brand, f.steering, f.transmission, f.fuel, f.year, f.sort].filter(Boolean).forEach(function (el) {
@@ -331,30 +352,8 @@
       ft.setAttribute("aria-expanded", open ? "true" : "false");
     });
 
-    // Category pills for all categories
-    var pills = document.getElementById("cat-pills");
-    function renderPills() {
-      if (!pills) return;
-      var html = '<button type="button" class="cat-pill" data-cat=""' + (f.cat.value ? ' aria-pressed="false"' : ' aria-pressed="true"') + '>All</button>';
-      html += data.categories.map(function (c) {
-        return '<button type="button" class="cat-pill" data-cat="' + esc(c.slug) + '"' + (f.cat.value === c.slug ? ' aria-pressed="true"' : ' aria-pressed="false"') + ">" + esc(c.name) + "</button>";
-      }).join("");
-      pills.innerHTML = html;
-    }
-    if (pills) {
-      pills.addEventListener("click", function (e) {
-        var b = e.target.closest("[data-cat]");
-        if (!b) return;
-        f.cat.value = b.getAttribute("data-cat");
-        apply();
-      });
-    }
-    var baseApply = apply;
-    apply = function () { baseApply(); renderPills(); };
-
     apply();
-    var fc = document.getElementById("footer-cats");
-    if (fc) fc.innerHTML = data.categories.map(function (c) { return '<li><a href="inventory.html?cat=' + encodeURIComponent(c.slug) + '">' + esc(c.name) + "</a></li>"; }).join("");
+    fillFooterCats(data);
   }
 
   /* ---------- Vehicle detail ---------- */
@@ -363,55 +362,54 @@
     if (!root) return;
     var id = (new URLSearchParams(window.location.search).get("id") || "").toUpperCase();
     var v = data.vehicles.find(function (x) { return String(x.id).toUpperCase() === id; });
-    var fc = document.getElementById("footer-cats");
-    if (fc) fc.innerHTML = data.categories.map(function (c) { return '<li><a href="inventory.html?cat=' + encodeURIComponent(c.slug) + '">' + esc(c.name) + "</a></li>"; }).join("");
+    fillFooterCats(data);
 
     if (!v) {
       document.title = "Vehicle not found | " + BRAND;
       root.innerHTML = '<div class="empty"><h3>We could not find that vehicle</h3><p>It may have been sold or the link may be incomplete. Browse the full inventory or ask us on WhatsApp.</p>' +
-        '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn-dark" href="inventory.html">Browse Inventory</a>' +
+        '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn-dark" href="./inventory.html">Browse Inventory</a>' +
         '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + generalWa() + '">' + ICONS.wa + " Ask on WhatsApp</a></div></div>";
       return;
     }
 
     var cat = categoryName(data, v.category);
     var title = vehicleTitle(v);
-    document.title = title + " | " + BRAND;
+    document.title = title + " | " + BRAND + " Car Market";
     var isParts = v.category === "parts";
 
-    var rows = [["Stock ID", v.id], ["Category", cat], ["Brand", v.brand], ["Model year", v.year], ["Condition", v.condition]];
+    var rows = [["Stock ID", v.id], ["Category", cat], ["Brand", v.brand], ["Model year", "MY" + v.year], ["Condition", v.condition]];
     if (!isParts) {
       rows.push(["Engine", v.engine], ["Fuel", v.fuel], ["Transmission", v.transmission], ["Drivetrain", v.drivetrain], ["Steering", v.steering], ["Seats", v.seats || "—"]);
     }
     rows.push(["Colour", v.color]);
-    if (v.exportRegions && v.exportRegions.length) rows.push(["Typical export regions", v.exportRegions.join(", ")]);
+    if (v.status) rows.push(["Status", v.status]);
     rows.push(["Price", v.price || "POA"]);
 
     var wa = vehicleWa(v, cat);
     var mailSubject = "Quote request: " + title + " (" + v.id + ")";
 
     root.innerHTML =
-      '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="inventory.html">Inventory</a> / <a href="inventory.html?cat=' + encodeURIComponent(v.category) + '">' + esc(cat) + "</a> / <span>" + esc(title) + "</span></nav>" +
+      '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="./index.html">Home</a> / <a href="./inventory.html">Inventory</a> / <a href="./inventory.html?cat=' + encodeURIComponent(v.category) + '">' + esc(cat) + "</a> / <span>" + esc(title) + "</span></nav>" +
       '<div class="detail-layout">' +
-      '<div><div class="detail-media">' + visual(v, { label: cat, alt: title + " illustration" }) + "</div>" +
-      '<p class="detail-caption">Placeholder illustration. Request actual photos and a condition report on WhatsApp.</p>' +
+      '<div><div class="detail-media">' + photo(v, title, true) + "</div>" +
+      '<p class="detail-caption">Photo is illustrative and may show a different colour or trim. Ask us on WhatsApp for current photos of this unit.</p>' +
       (v.description ? '<div class="export-notes"><h2>About this ' + (isParts ? "item" : "vehicle") + "</h2><p>" + esc(v.description) + "</p></div>" : "") +
       ((v.highlights && v.highlights.length) ? '<div class="export-notes"><h2>Highlights</h2><ul class="highlights">' + v.highlights.map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("") + "</ul></div>" : "") +
-      '<div class="export-notes"><h2>Export &amp; shipping</h2><ul>' +
-      "<li>" + esc(v.notes || "") + "</li>" +
-      "<li>Pre-shipment inspection and photos available on request before payment.</li>" +
+      '<div class="export-notes"><h2>Buying &amp; shipping</h2><ul>' +
+      "<li>Ask for the full specification sheet, current photos and a written quote on WhatsApp.</li>" +
+      "<li>Inspection and photos available on request before payment.</li>" +
       "<li>Export documents (commercial invoice, certificate of origin, bill of lading) prepared for your destination.</li>" +
       "<li>Shipping by RORO or container, with transit times confirmed in your quote.</li>" +
       "</ul></div></div>" +
       '<div class="detail-panel"><span class="cat-group">' + esc(cat) + "</span><h1>" + esc(title) + "</h1>" +
-      '<div class="detail-meta"><span class="pill-gold pill">Stock ID ' + esc(v.id) + '</span><span class="pill">' + esc(v.year) + "</span>" +
+      '<div class="detail-meta"><span class="pill-gold pill">Stock ID ' + esc(v.id) + '</span><span class="pill">MY' + esc(v.year) + "</span>" +
       (!isParts && v.steering !== "N/A" ? '<span class="pill">' + esc(v.steering) + "</span>" : "") +
-      '<span class="pill">' + esc(v.condition) + "</span></div>" +
+      (v.status ? '<span class="pill">' + esc(v.status) + "</span>" : "") + "</div>" +
       '<table class="spec-table"><tbody>' + rows.map(function (r) { return "<tr><th scope=\"row\">" + esc(r[0]) + "</th><td>" + esc(r[1]) + "</td></tr>"; }).join("") + "</tbody></table>" +
       '<div class="detail-actions">' +
       '<a class="btn btn-wa btn-block" target="_blank" rel="noopener" href="' + wa + '">' + ICONS.wa + " Get a Quote / Inquire on WhatsApp</a>" +
       '<a class="btn btn-outline-dark btn-block" href="mailto:' + esc(CFG.email || "") + "?subject=" + encodeURIComponent(mailSubject) + '">' + ICONS.mail + " Email for a Quote</a>" +
-      '<a class="btn btn-dark btn-block" href="inventory.html?cat=' + encodeURIComponent(v.category) + '">More ' + esc(cat) + "</a>" +
+      '<a class="btn btn-dark btn-block" href="./inventory.html?cat=' + encodeURIComponent(v.category) + '">More ' + esc(cat) + "</a>" +
       "</div>" +
       (CFG.showPlaceholderNotice ? '<p class="notice">Contact details on this site are placeholders and will be replaced with the official ' + esc(BRAND) + " contacts.</p>" : "") +
       "</div></div>";
@@ -421,7 +419,7 @@
     if (rel) {
       if (related.length) {
         rel.innerHTML = '<div class="section-head"><div><span class="section-label">You may also like</span><h2>More ' + esc(cat) + "</h2></div>" +
-          '<a class="btn btn-outline-dark" href="inventory.html?cat=' + encodeURIComponent(v.category) + '">View all</a></div>' +
+          '<a class="btn btn-outline-dark" href="./inventory.html?cat=' + encodeURIComponent(v.category) + '">View all</a></div>' +
           '<div class="grid grid-3">' + related.map(function (x) { return vehicleCard(x, data); }).join("") + "</div>";
       } else {
         rel.hidden = true;
@@ -454,10 +452,7 @@
       if (page === "home") initHome(data);
       if (page === "inventory") initInventory(data);
       if (page === "vehicle") initVehicle(data);
-      if (page !== "home") {
-        var fc = document.getElementById("footer-cats");
-        if (fc && !fc.children.length) fc.innerHTML = data.categories.map(function (c) { return '<li><a href="inventory.html?cat=' + encodeURIComponent(c.slug) + '">' + esc(c.name) + "</a></li>"; }).join("");
-      }
+      if (page !== "home") fillFooterCats(data);
     }).catch(function (err) {
       var target = document.getElementById("featured-grid") || document.getElementById("inventory-grid") || document.getElementById("vehicle-root");
       if (target) showError(target, err);
