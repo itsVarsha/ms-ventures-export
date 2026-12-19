@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MS Ventures | Vehicle Export from Dubai</title>
+  <meta name="description" content="MS Ventures supplies sedans, SUVs, pickups, vans, buses, fleet, modified and emergency vehicles, plus parts, for export from Dubai.">
+  <meta name="theme-color" content="#0c1322">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="topbar" id="topbar"></div>
+  <header class="site-header" id="site-header"></header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <span class="eyebrow">Dubai vehicle export</span>
+          <h1>Vehicles sourced in the UAE, <em>delivered to your port.</em></h1>
+          <p class="lead">MS Ventures helps dealers, fleets, NGOs and government buyers purchase passenger, commercial, fleet and specialised vehicles in Dubai and ship them worldwide, with paperwork handled from order to loading.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="inventory.html">Browse Inventory</a>
+            <a class="btn btn-wa" data-wa-quote target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.23 8.23 0 0 1 8.24 8.24c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.54c.12.16 1.73 2.64 4.19 3.7.59.25 1.04.41 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg> Get a Quote</a>
+          </div>
+          <ul class="hero-points">
+            <li>8 vehicle categories</li>
+            <li>LHD and RHD units</li>
+            <li>RORO and container shipping</li>
+          </ul>
+        </div>
+        <div class="hero-art">
+          <div class="art-frame"><img class="veh-img" src="assets/img/vehicles/msv-suv-001.svg" alt="Illustration of a full-size SUV for export" width="800" height="450"></div>
+          <div class="hero-card"><small>Export hub</small><strong>Dubai, United Arab Emirates</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-search" aria-label="Quick vehicle search">
+      <div class="container">
+        <form class="qs-form" action="inventory.html" method="get" role="search">
+          <div class="field qs-q">
+            <label for="qs-q">Search</label>
+            <input type="search" id="qs-q" name="q" placeholder="Make, model, stock ID or keyword">
+          </div>
+          <div class="field">
+            <label for="qs-cat">Category</label>
+            <select id="qs-cat" name="cat">
+              <option value="">All categories</option>
+              <option value="sedan">Sedans</option>
+              <option value="suv">SUVs &amp; 4x4</option>
+              <option value="pickup">Pickups &amp; Trucks</option>
+              <option value="van">Vans &amp; Buses</option>
+              <option value="taxi">Taxi &amp; Fleet</option>
+              <option value="modified">Modified Vehicles</option>
+              <option value="emergency">Emergency Vehicles</option>
+              <option value="parts">Parts &amp; Accessories</option>
+            </select>
+          </div>
+          <button class="btn btn-dark" type="submit">Search Stock</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="brands" aria-label="Brands we supply">
+      <div class="container">
+        <p class="brands-title">Brands we regularly supply</p>
+        <ul class="brand-list" id="brand-list"></ul>
+      </div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-label">Vehicle categories</span>
+            <h2>Eight categories, one export partner</h2>
+          </div>
+          <p>Choose a category to see the units currently listed, or send us your specification and we will source it.</p>
+        </div>
+        <div class="cat-grid" id="category-grid"><p class="loading">Loading categories...</p></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="featured">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-label">Featured stock</span>
+            <h2>Popular export units</h2>
+          </div>
+          <a class="btn btn-outline-dark" href="inventory.html">View all inventory</a>
+        </div>
+        <div class="grid grid-4" id="featured-grid"><p class="loading">Loading vehicles...</p></div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="process">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-label">How export works</span>
+            <h2>From enquiry to arrival at your port</h2>
+          </div>
+          <p>A clear, four-step process so you always know what happens next.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="step-num">01</div><h3>Share your requirement</h3><p>Tell us the models, quantities, steering side and destination port on WhatsApp or by email.</p></div>
+          <div class="step"><div class="step-num">02</div><h3>Receive your quote</h3><p>We confirm availability, specification, photos and a written quote covering the vehicle and shipping.</p></div>
+          <div class="step"><div class="step-num">03</div><h3>Inspection and paperwork</h3><p>Units are checked before shipment, and export documents are prepared for your destination.</p></div>
+          <div class="step"><div class="step-num">04</div><h3>Shipping and handover</h3><p>Vehicles are loaded by RORO or container and documents are shared so you can clear them on arrival.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="why-grid">
+          <div class="portfolio-box">
+            <span class="section-label">What we supply</span>
+            <h2>Our export portfolio</h2>
+            <p>From a single saloon to mixed fleet orders, we supply vehicles and parts across every category we list.</p>
+            <div class="portfolio-cats" id="portfolio-cats"></div>
+            <a class="btn btn-gold" href="inventory.html">Explore the portfolio</a>
+          </div>
+          <div>
+            <span class="section-label">Services</span>
+            <h2 style="font-size:clamp(24px,3vw,34px)">Support at every stage of the order</h2>
+            <div class="why-list" style="margin-top:22px">
+              <div class="why-item"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><div><h3>Vehicle sourcing</h3><p>Units sourced from dealers and distributors in the UAE to match your specification and budget.</p></div></div>
+              <div class="why-item"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></div><div><h3>Export documentation</h3><p>Commercial invoice, certificate of origin, export certificate and bill of lading prepared for your shipment.</p></div></div>
+              <div class="why-item"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M5 18V9l7-4 7 4v9"/><path d="M9 18v-5h6v5"/></svg></div><div><h3>Shipping coordination</h3><p>RORO or container booking from Jebel Ali, with transit times confirmed in your quote.</p></div></div>
+              <div class="why-item"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.8-2.8z"/></svg></div><div><h3>Modifications and fit-outs</h3><p>Canopies, off-road equipment, fleet livery and specialist conversions arranged before shipping.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-label">Why MS Ventures</span>
+            <h2>A straightforward partner for overseas buyers</h2>
+          </div>
+        </div>
+        <div class="grid grid-4">
+          <div class="why-item"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><div><h3>Based in Dubai</h3><p>Close to Jebel Ali port and the UAE's large vehicle trading market.</p></div></div>
+          <div class="why-item"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 10h18M7 18v2M17 18v2"/></svg></div><div><h3>Every vehicle type</h3><p>Passenger, commercial, fleet, modified and emergency vehicles, plus parts.</p></div></div>
+          <div class="why-item"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><div><h3>Direct communication</h3><p>Talk to us on WhatsApp and get answers on stock, pricing and shipping.</p></div></div>
+          <div class="why-item"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg></div><div><h3>Clear paperwork</h3><p>Written quotes and export documents prepared for your destination country.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-card">
+          <span class="section-label">Contact</span>
+          <h2>Talk to MS Ventures</h2>
+          <ul class="contact-list">
+            <li><span class="contact-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.23 8.23 0 0 1 8.24 8.24c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.54c.12.16 1.73 2.64 4.19 3.7.59.25 1.04.41 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg></span><div><small>WhatsApp</small><a data-wa-general target="_blank" rel="noopener" href="#"><strong data-contact="c-whatsapp"></strong></a></div></li>
+            <li><span class="contact-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.9 2z"/></svg></span><div><small>Phone</small><a data-href="phone" href="#"><strong data-contact="c-phone"></strong></a></div></li>
+            <li><span class="contact-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div><small>Email</small><a data-href="email" href="#"><strong data-contact="c-email"></strong></a></div></li>
+            <li><span class="contact-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div><small>Office</small><strong data-contact="c-address"></strong></div></li>
+            <li><span class="contact-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><div><small>Hours</small><strong data-contact="c-hours"></strong></div></li>
+          </ul>
+          <p class="notice" id="placeholder-notice">Contact details shown here are placeholders and will be replaced with the official MS Ventures contacts.</p>
+        </div>
+        <div class="enquiry-panel">
+          <span class="section-label">Get a quote</span>
+          <h2>Tell us what you need</h2>
+          <p>Send us the vehicle, quantity and destination port. We reply on WhatsApp with availability and a written quote.</p>
+          <ol class="enquiry-steps">
+            <li><span class="step-dot">1</span><span>Share the model, quantity and steering side</span></li>
+            <li><span class="step-dot">2</span><span>Add your destination country and port</span></li>
+            <li><span class="step-dot">3</span><span>Receive availability, photos and pricing</span></li>
+          </ol>
+          <div><a class="btn btn-wa" data-wa-quote target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.23 8.23 0 0 1 8.24 8.24c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.54c.12.16 1.73 2.64 4.19 3.7.59.25 1.04.41 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg> Get a Quote on WhatsApp</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="assets/js/art.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
